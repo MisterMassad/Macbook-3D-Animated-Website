@@ -1,16 +1,41 @@
-# React + Vite
+# MacBook 3D Product Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A front-end practice project exploring a MacBook product presentation with React, Three.js and GSAP. It combines a video-led hero with an interactive 3D product viewer.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React, Vite, React Three Fiber, Drei, Three.js, GSAP, Zustand and Tailwind CSS.
 
-## React Compiler
+## Current checkout status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The repository is missing `src/components/models/Macbook-14.jsx` and `Macbook-16.jsx`, imported by the viewer. The current checkout cannot complete a production build until the original model components are restored. Existing unused-import lint errors also remain. The supplied GLB assets are present; no replacement model implementation has been invented during cleanup.
 
-## Expanding the ESLint configuration
+## Run after restoring the model components
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Use a Node.js version supported by the locked Vite version (Node 24 was used for the cleanup checks).
+
+```bash
+npm ci
+npm run dev
+```
+
+```bash
+npm run build
+npm run preview
+```
+
+The production output is in `dist/`. `npm run lint` runs the existing ESLint configuration.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `src/components/Hero.jsx` | Hero section |
+| `src/components/ProductViewer.jsx` | Product-viewer interface |
+| `src/components/three/` | Models, switching and studio lighting |
+| `src/constants/` | Product presentation constants |
+| `src/store/` | Viewer state |
+| `public/models/` | 3D assets |
+| `public/videos/` | Video assets |
+
+This is a visual learning project, not an Apple-affiliated website or a working online store. Product names and supplied assets belong to their respective owners.
